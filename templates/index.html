@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GlucoScope — Diabetes Progression Prediction</title>
+  <style>
+    :root{
+      --bg:#0f172a; /* slate-900 */
+      --card:#111827e6; /* gray-900 w/ alpha */
+      --muted:#94a3b8; /* slate-400 */
+      --text:#e5e7eb; /* gray-200 */
+      --accent:#22c55e; /* green-500 */
+      --accent-2:#38bdf8; /* sky-400 */
+      --ring:#22c55e33;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,0.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:radial-gradient(1200px 600px at 10% -10%, #134e4a55, transparent 60%),
+                 radial-gradient(900px 500px at 110% 0%, #1d4ed855, transparent 60%),
+                 var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+
+    /* Hero */
+    .hero{ min-height:86vh; display:flex; align-items:center; position:relative; overflow:hidden; }
+    .hero-inner{ display:grid; grid-template-columns:1.2fr 1fr; gap:28px; width:100%; }
+    .badge{
+      display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border-radius:999px;
+      background:#16a34a1a; color:#bbf7d0; border:1px solid #16a34a33; backdrop-filter: blur(4px);
+    }
+    h1{ font-size:clamp(34px, 5vw, 56px); line-height:1.05; margin:14px 0 12px; letter-spacing:-0.02em; }
+    .sub{color:var(--muted); font-size:clamp(16px, 2.2vw, 19px)}
+    .cta{ margin-top:22px; display:flex; gap:12px; flex-wrap:wrap; }
+    .btn{
+      padding:12px 18px; border-radius:12px; border:1px solid #ffffff22;
+      background:#ffffff10; color:#fff; cursor:pointer;
+      transition:transform .15s ease, box-shadow .2s ease; box-shadow:var(--shadow);
+      display:inline-block;
+    }
+    .btn:hover{ transform:translateY(-2px) }
+    .btn-accent{ background:linear-gradient(135deg, var(--accent), #16a34a); border-color:transparent }
+    .card{ background:linear-gradient(180deg, #0b1220, #0b1220cc); border:1px solid #ffffff14; border-radius:var(--radius); padding:22px; box-shadow:var(--shadow); }
+    .hero-visual{ align-self:center; position:relative; isolation:isolate; animation: float 6s ease-in-out infinite; }
+    .glow{ position:absolute; inset:-30px; border-radius:24px; background:radial-gradient(600px 200px at 70% 0%, #22c55e22, transparent 60%); filter: blur(20px); z-index:-1; }
+    @keyframes float { 0%,100%{ transform:translateY(0)} 50%{ transform:translateY(-8px)} }
+
+    /* Reveal animations */
+    .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease }
+    .reveal.show{ opacity:1; transform:translateY(0) }
+
+    /* Responsive */
+    @media (max-width: 950px){
+      .hero-inner{ grid-template-columns:1fr }
+    }
+  </style>
+</head>
+<body>
+  <header class="container hero">
+    <div class="hero-inner">
+      <div>
+        <span class="badge">🩺 GlucoScope • ML-powered insight</span>
+        <h1>Forecast diabetes disease progression — fast, private, and on your device.</h1>
+        <p class="sub">Built on the classic diabetes dataset (standardized features). Enter normalized values or wire in the same scaler used in training.</p>
+        <div class="cta">
+          <a href="{{ url_for('home') }}" class="btn btn-accent">Go to Predictor</a>
+          <a href="#about" class="btn">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-visual card">
+        <div class="glow"></div>
+        <h3 style="margin:0 0 8px">GlucoScope</h3>
+        <p style="color:var(--muted); margin:0 0 10px">Personalized Insight-Understand how your unique health metrics affect your risk.</p>
+        <ul style="margin:0; padding-left:18px; color:#cbd5e1">
+          <li>Built using trusted clinical datasets for reliable insights</li>
+          <li>Spot potential diabetes progression before symptoms worsen.</li>
+          <li>No external assets required</li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="about" class="reveal" style="padding:0 0 80px; color:var(--muted)">
+      <p>GlucoScope demonstrates how standardized clinical features can feed a simple machine learning model to estimate a diabetes progression score for educational exploration.</p>
+    </section>
+  </main>
+
+  <footer class="container" style="padding:40px 0 70px; color:var(--muted)">
+    <div class="reveal">© <span id="year"></span> GlucoScope · Educational demo — not a medical device.</div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // IntersectionObserver for reveal-on-scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('show');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
