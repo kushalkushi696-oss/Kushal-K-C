@@ -1,4 +1,4 @@
-# GlucoScope — Diabetes Progression Prediction
+#  — Diabetes Progression Prediction
 
 A Flask web app that predicts diabetes progression using machine learning on health indicators such as cholesterol, LDL, BMI, and glucose levels.
 
